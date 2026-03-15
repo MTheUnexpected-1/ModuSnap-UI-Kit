@@ -1,0 +1,1412 @@
+# MASTER EXECUTION RUNBOOK (DEEP STEPS ONLY)
+
+Date: 2026-02-25
+Mode: Deterministic execution runbook
+
+## Phase 0 - Program Bootstrap
+
+* [ ] **Step 0-001**
+
+* [ ] step id: `0-001`
+
+* [ ] exact repo/path: `ModuSnap-Core` (workspace root)
+
+* [ ] exact file targets: `docs/implementation/MULTI_REPO_SYNC_LEDGER.md`
+
+* [ ] exact command(s):
+
+```bash
+pwd
+git rev-parse --abbrev-ref HEAD
+git rev-parse --short HEAD
+git status --short
+```
+
+* [ ] expected output: branch, HEAD, and dirty-state visible for root repo.
+
+* [ ] fail states: command failure or detached HEAD without record.
+
+* [ ] recovery action: resolve git state, then rerun commands and record values.
+
+* [ ] completion proof artifact: new ledger entry `Program Bootstrap - Root Snapshot`.
+
+* [ ] **Step 0-002**
+
+* [ ] step id: `0-002`
+
+* [ ] exact repo/path: sibling repos in workspace
+
+* [ ] exact file targets: `docs/implementation/MULTI_REPO_SYNC_LEDGER.md`
+
+* [ ] exact command(s):
+
+```bash
+for r in ../ModuSnap-ComfyUI-Backend ../ModuSnap-Engine-Detector ../ModuSnap-ComfyUI-Manager ../ModuSnap-Compatibility-Node; do
+  echo "== $r =="
+  [ -d "$r" ] && (cd "$r" && git rev-parse --abbrev-ref HEAD && git rev-parse --short HEAD && git status --short) || echo "missing"
+done
+```
+
+* [ ] expected output: baseline branch/HEAD/dirty status for each sibling repo.
+
+* [ ] fail states: missing repos or unreadable git metadata.
+
+* [ ] recovery action: clone missing repos and rerun until all snapshots exist.
+
+* [ ] completion proof artifact: ledger section `Program Bootstrap - Cross Repo Snapshot`.
+
+* [ ] **Step 0-003**
+
+* [ ] step id: `0-003`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: `docs/implementation/DO_NOT_BREAK_CONTRACT.md`
+
+* [ ] exact command(s):
+
+```bash
+sed -n '1,220p' docs/implementation/DO_NOT_BREAK_CONTRACT.md
+```
+
+* [ ] expected output: critical route/action contract visible for core/comfyui/pentester.
+
+* [ ] fail states: missing contract file or missing critical endpoints.
+
+* [ ] recovery action: restore contract file and add missing endpoints before proceeding.
+
+* [ ] completion proof artifact: ledger note `Contract Confirmed: pre-migration`.
+
+* [ ] **Step 0-004**
+
+* [ ] step id: `0-004`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: `docs/implementation/MASTER_FULL_IMPLEMENTATION_PLAN.md`, `docs/implementation/MASTER_EXECUTION_RUNBOOK_DEEP_STEPS.md`
+
+* [ ] exact command(s):
+
+```bash
+test -f docs/implementation/MASTER_FULL_IMPLEMENTATION_PLAN.md && echo OK
+test -f docs/implementation/MASTER_EXECUTION_RUNBOOK_DEEP_STEPS.md && echo OK
+```
+
+* [ ] expected output: both files print `OK`.
+
+* [ ] fail states: one or both files missing.
+
+* [ ] recovery action: create missing file(s) and rerun checks.
+
+* [ ] completion proof artifact: ledger note `Master docs present`.
+
+***
+
+## Track A - Rename Migration
+
+* [ ] **Step A-001**
+
+* [ ] step id: `A-001`
+
+* [ ] exact repo/path: GitHub remotes for all repos
+
+* [ ] exact file targets: remote repo names/settings (GitHub)
+
+* [ ] exact command(s):
+
+```bash
+echo "Rename repos in GitHub UI/API using canonical map"
+```
+
+* [ ] expected output: slug redirects active from old names to new names.
+
+* [ ] fail states: rename denied or collisions with existing slugs.
+
+* [ ] recovery action: reserve temporary suffix, resolve conflict, then rename to target canonical slug.
+
+* [ ] completion proof artifact: screenshot/log of GitHub repo settings for each renamed repo.
+
+* [ ] **Step A-002**
+
+* [ ] step id: `A-002`
+
+* [ ] exact repo/path: workspace root + siblings
+
+* [ ] exact file targets: `.git/config` in each repo
+
+* [ ] exact command(s):
+
+```bash
+git remote -v
+for r in ../ModuSnap-ComfyUI-Backend ../ModuSnap-Engine-Detector ../ModuSnap-ComfyUI-Manager ../ModuSnap-Compatibility-Node; do
+  [ -d "$r" ] && (cd "$r" && git remote -v)
+done
+```
+
+* [ ] expected output: all remotes point to new canonical repo slugs.
+
+* [ ] fail states: stale old remote URL persists.
+
+* [ ] recovery action: run `git remote set-url origin <new-url>` per affected repo.
+
+* [ ] completion proof artifact: captured remote URL list in ledger.
+
+* [ ] **Step A-003**
+
+* [ ] step id: `A-003`
+
+* [ ] exact repo/path: workspace filesystem
+
+* [ ] exact file targets: sibling directory names
+
+* [ ] exact command(s):
+
+```bash
+ls -la .. | rg -n "ModuSnap|backend-comfyui|local-bridge|ComfyUI-Modusnap"
+```
+
+* [ ] expected output: new directory names exist or migration map recorded.
+
+* [ ] fail states: directories still in legacy names only.
+
+* [ ] recovery action: rename directories and update scripts/docs references in later steps.
+
+* [ ] completion proof artifact: pre/post directory listing snapshot.
+
+* [ ] **Step A-004**
+
+* [ ] step id: `A-004`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: `docs/implementation/REPO_MAP.md`
+
+* [ ] exact command(s):
+
+```bash
+rg -n "local-bridge|backend-comfyui|ComfyUI-Modusnap-Custom-Manager|ComfyUI-Modusnap-Compatibility-Node|modusnap-core" docs/implementation/REPO_MAP.md
+```
+
+* [ ] expected output: exact locations to rewrite toward canonical naming.
+
+* [ ] fail states: no hits due doc drift or unexpected naming.
+
+* [ ] recovery action: manually inspect and produce full old->new mapping list.
+
+* [ ] completion proof artifact: mapping checklist attached to phase note.
+
+* [ ] **Step A-005**
+
+* [ ] step id: `A-005`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: `README.md`, `docs/implementation/REPO_MAP.md`, `docs/implementation/MULTI_REPO_SYNC_LEDGER.md`, `docs/implementation/CROSS_REPO_CHANGELOG_TEMPLATE.md`, `docs/implementation/CURRENT_STATE.md`, `docs/implementation/FULL_REPO_CODE_QUALITY_TRIAGE_REPORT_2026-02-25.md`, `docs/public/WALKTHROUGH.md`, `docs/private/README_PRIVATE.md`
+
+* [ ] exact command(s):
+
+```bash
+rg -n "local-bridge|backend-comfyui|ComfyUI-Modusnap-Custom-Manager|ComfyUI-Modusnap-Compatibility-Node|modusnap-local-bridge" README.md docs -S
+```
+
+* [ ] expected output: complete set of references requiring canonical rename updates.
+
+* [ ] fail states: references missed in non-doc files.
+
+* [ ] recovery action: run global search on full repo before finalizing rename pass.
+
+* [ ] completion proof artifact: rename checklist with resolved lines.
+
+* [ ] **Step A-006**
+
+* [ ] step id: `A-006`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: backend resolver and startup references (`apps/ModuSnap-ComfyUI/app/api/_lib/backendControl.ts`, `start-backend.sh`, `scripts/dev-up.sh`, route fix text files)
+
+* [ ] exact command(s):
+
+```bash
+rg -n "backend-comfyui|MODUSNAP_BACKEND_DIR|auto-discovery|venv" apps scripts start-backend.sh -S
+```
+
+* [ ] expected output: all hardcoded legacy backend path strings identified.
+
+* [ ] fail states: resolver only supports old path names.
+
+* [ ] recovery action: add canonical path aliases while retaining old path support.
+
+* [ ] completion proof artifact: resolver compatibility matrix in phase log.
+
+* [ ] **Step A-007**
+
+* [ ] step id: `A-007`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: docs and scripts changed by rename pass
+
+* [ ] exact command(s):
+
+```bash
+git diff -- README.md docs scripts start-backend.sh apps/ModuSnap-ComfyUI/app/api/_lib/backendControl.ts
+```
+
+* [ ] expected output: diff shows canonical naming and compatibility alias language.
+
+* [ ] fail states: accidental semantic changes to runtime logic.
+
+* [ ] recovery action: isolate rename-only commit then reapply logic-safe updates.
+
+* [ ] completion proof artifact: patch review note `Rename-only safe`.
+
+* [ ] **Step A-008**
+
+* [ ] step id: `A-008`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: all touched docs and scripts
+
+* [ ] exact command(s):
+
+```bash
+npm run lint || true
+npm run check-types || true
+```
+
+* [ ] expected output: no new failures introduced by rename updates.
+
+* [ ] fail states: build/lint/type failures caused by path/name changes.
+
+* [ ] recovery action: patch imports/scripts/env references and rerun checks.
+
+* [ ] completion proof artifact: command output summary in phase file.
+
+* [ ] **Step A-009**
+
+* [ ] step id: `A-009`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: `docs/implementation/VERCEL_DEPLOYMENT_LINKED_APPS_2026-02-25.md`
+
+* [ ] exact command(s):
+
+```bash
+rg -n "modusnap-core|modu-snap-comfy-ui|backend-comfyui|local-bridge" docs/implementation/VERCEL_DEPLOYMENT_LINKED_APPS_2026-02-25.md
+```
+
+* [ ] expected output: deployment doc reflects canonical names and current linked project labels.
+
+* [ ] fail states: outdated project slug references remain.
+
+* [ ] recovery action: update docs with canonical names and current Vercel mapping notes.
+
+* [ ] completion proof artifact: updated deployment doc section snapshot.
+
+* [ ] **Step A-010**
+
+* [ ] step id: `A-010`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: `docs/implementation/PHASED_TASKS.md` and relevant phase files
+
+* [ ] exact command(s):
+
+```bash
+rg -n "local-bridge|backend-comfyui|ComfyUI-Modusnap|modusnap-core" docs/implementation/PHASED_TASKS.md docs/implementation/phases -S
+```
+
+* [ ] expected output: historical references labeled correctly, active references normalized.
+
+* [ ] fail states: active sections still using legacy names without note.
+
+* [ ] recovery action: normalize active sections and mark historical entries explicitly.
+
+* [ ] completion proof artifact: doc normalization checklist with line links.
+
+* [ ] **Step A-011**
+
+* [ ] step id: `A-011`
+
+* [ ] exact repo/path: all repos
+
+* [ ] exact file targets: release notes/changelog sections
+
+* [ ] exact command(s):
+
+```bash
+echo "Create migration note: old name -> new canonical name + compatibility window"
+```
+
+* [ ] expected output: clear migration communication for contributors/users.
+
+* [ ] fail states: contributors use stale names and fail setup.
+
+* [ ] recovery action: publish migration note in root README and release notes.
+
+* [ ] completion proof artifact: committed `Migration Naming Note` section.
+
+* [ ] **Step A-012 (STOP GATE A)**
+
+* [ ] step id: `A-012`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: `docs/implementation/MULTI_REPO_SYNC_LEDGER.md`
+
+* [ ] exact command(s):
+
+```bash
+echo "Record STOP GATE A: Rename migration validated" 
+```
+
+* [ ] expected output: ledger includes pre/post rename state for all repos, remotes, and docs.
+
+* [ ] fail states: any unresolved old name in active docs/scripts/API guidance.
+
+* [ ] recovery action: rerun steps A-004 through A-011 until gate criteria pass.
+
+* [ ] completion proof artifact: ledger entry `STOP GATE A - PASS` with timestamp and reviewer.
+
+***
+
+## Track B - ModuSnap Engine Detector Implementation
+
+* [ ] **Step B-001**
+
+* [ ] step id: `B-001`
+
+* [ ] exact repo/path: `../ModuSnap-Engine-Detector`
+
+* [ ] exact file targets: `README.md`, `docs/ARCHITECTURE.md`, `src/` bootstrap files
+
+* [ ] exact command(s):
+
+```bash
+cd ../ModuSnap-Engine-Detector
+rg -n "capabilities|storage|policy|handshake|runtime" -S README.md docs src || true
+```
+
+* [ ] expected output: current implementation baseline inventory captured.
+
+* [ ] fail states: missing repo skeleton.
+
+* [ ] recovery action: initialize repo scaffolding and baseline docs before API work.
+
+* [ ] completion proof artifact: baseline inventory section in repo docs.
+
+* [ ] **Step B-002**
+
+* [ ] step id: `B-002`
+
+* [ ] exact repo/path: `../ModuSnap-Engine-Detector`
+
+* [ ] exact file targets: `src/types/contracts.ts`
+
+* [ ] exact command(s):
+
+```bash
+echo "Define BridgeCapabilities, BridgeRuntimeStatus, BridgeStoragePolicy contracts"
+```
+
+* [ ] expected output: strict shared type definitions for bridge contracts.
+
+* [ ] fail states: ambiguous fields or optionality not defined.
+
+* [ ] recovery action: align contracts with master plan and freeze v1 schema.
+
+* [ ] completion proof artifact: committed `contracts.ts` with v1 schema tag.
+
+* [ ] **Step B-003**
+
+* [ ] step id: `B-003`
+
+* [ ] exact repo/path: `../ModuSnap-Engine-Detector`
+
+* [ ] exact file targets: `src/services/hardwareDetector.*`
+
+* [ ] exact command(s):
+
+```bash
+echo "Implement CPU/RAM/OS detection and GPU detection fallback chain"
+```
+
+* [ ] expected output: deterministic host capability output across supported platforms.
+
+* [ ] fail states: GPU probe fails hard on missing drivers.
+
+* [ ] recovery action: return soft warning and `available=false` without crashing service.
+
+* [ ] completion proof artifact: unit test report for detection fallback paths.
+
+* [ ] **Step B-004**
+
+* [ ] step id: `B-004`
+
+* [ ] exact repo/path: `../ModuSnap-Engine-Detector`
+
+* [ ] exact file targets: `src/services/backendDetector.*`
+
+* [ ] exact command(s):
+
+```bash
+echo "Implement backend discovery: env override first, then canonical auto-discovery paths"
+```
+
+* [ ] expected output: backend path and health probe result with actionable status.
+
+* [ ] fail states: only legacy names supported or path false positives.
+
+* [ ] recovery action: require `main.py` + `requirements.txt` validation for match.
+
+* [ ] completion proof artifact: backend detection test matrix artifact.
+
+* [ ] **Step B-005**
+
+* [ ] step id: `B-005`
+
+* [ ] exact repo/path: `../ModuSnap-Engine-Detector`
+
+* [ ] exact file targets: `src/services/storagePolicy.*`
+
+* [ ] exact command(s):
+
+```bash
+echo "Implement allowed_roots/denied_patterns policy engine and path validation API"
+```
+
+* [ ] expected output: policy validator returns allow/deny with explicit reason code.
+
+* [ ] fail states: path traversal bypass or symlink ambiguity.
+
+* [ ] recovery action: canonicalize paths, resolve symlinks, enforce deny-first rule.
+
+* [ ] completion proof artifact: security test cases for traversal/symlink attempts.
+
+* [ ] **Step B-006**
+
+* [ ] step id: `B-006`
+
+* [ ] exact repo/path: `../ModuSnap-Engine-Detector`
+
+* [ ] exact file targets: `src/api/routes/*`
+
+* [ ] exact command(s):
+
+```bash
+echo "Expose /bridge/health /bridge/capabilities /bridge/runtime/status /bridge/storage/policy /bridge/storage/validate"
+```
+
+* [ ] expected output: API routes return schema-valid responses.
+
+* [ ] fail states: route names mismatch contract.
+
+* [ ] recovery action: align route names and payload schema to master contract.
+
+* [ ] completion proof artifact: OpenAPI/spec or schema snapshot.
+
+* [ ] **Step B-007**
+
+* [ ] step id: `B-007`
+
+* [ ] exact repo/path: `../ModuSnap-Engine-Detector`
+
+* [ ] exact file targets: auth/mTLS/token middleware files
+
+* [ ] exact command(s):
+
+```bash
+echo "Add local trust model: token-based auth for bridge control APIs"
+```
+
+* [ ] expected output: unauthorized requests blocked with explicit error codes.
+
+* [ ] fail states: unauthenticated access to storage validation APIs.
+
+* [ ] recovery action: enforce token requirement for non-health endpoints.
+
+* [ ] completion proof artifact: auth middleware tests and denied-request logs.
+
+* [ ] **Step B-008**
+
+* [ ] step id: `B-008`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: `apps/modusnap-core/lib/controlPlane.ts`, `apps/modusnap-core/app/api/runtime/status/route.ts`
+
+* [ ] exact command(s):
+
+```bash
+rg -n "runtime/status|bridge|capabilities" apps/modusnap-core -S
+```
+
+* [ ] expected output: core control plane consumes Engine Detector status contract.
+
+* [ ] fail states: bridge unavailable causes unhandled failures.
+
+* [ ] recovery action: degrade gracefully with actionable status and setup instructions.
+
+* [ ] completion proof artifact: runtime status JSON containing bridge block.
+
+* [ ] **Step B-009**
+
+* [ ] step id: `B-009`
+
+* [ ] exact repo/path: `apps/ModuSnap-ComfyUI` + `ModuSnap-Core`
+
+* [ ] exact file targets: manager status/fix messaging and setup guides
+
+* [ ] exact command(s):
+
+```bash
+rg -n "backend-comfyui|venv missing|Set MODUSNAP_BACKEND_DIR" apps/ModuSnap-ComfyUI apps/modusnap-core README.md docs -S
+```
+
+* [ ] expected output: user-facing setup text references Engine Detector contract and canonical naming.
+
+* [ ] fail states: conflicting setup directions.
+
+* [ ] recovery action: standardize error/help text using single source template.
+
+* [ ] completion proof artifact: snapshot of standardized setup message blocks.
+
+* [ ] **Step B-010 (STOP GATE B)**
+
+* [ ] step id: `B-010`
+
+* [ ] exact repo/path: `ModuSnap-Core` + `../ModuSnap-Engine-Detector`
+
+* [ ] exact file targets: `docs/implementation/MULTI_REPO_SYNC_LEDGER.md`
+
+* [ ] exact command(s):
+
+```bash
+echo "Record STOP GATE B: Engine Detector v1 contracts and APIs integrated"
+```
+
+* [ ] expected output: ledger includes contract version, endpoints, and integration status.
+
+* [ ] fail states: core not consuming detector status or detector missing policy endpoints.
+
+* [ ] recovery action: rerun B-006 through B-009 until end-to-end checks pass.
+
+* [ ] completion proof artifact: ledger entry `STOP GATE B - PASS`.
+
+***
+
+## Track C - Backend Portability + Manager Parity
+
+* [ ] **Step C-001**
+
+* [ ] step id: `C-001`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: `apps/ModuSnap-ComfyUI/app/api/_lib/backendControl.ts`
+
+* [ ] exact command(s):
+
+```bash
+sed -n '1,260p' apps/ModuSnap-ComfyUI/app/api/_lib/backendControl.ts
+```
+
+* [ ] expected output: resolver logic visible with env-first then discovery fallback.
+
+* [ ] fail states: machine-specific absolute fallback present.
+
+* [ ] recovery action: remove absolute fallback and keep only portable candidates.
+
+* [ ] completion proof artifact: resolver diff showing canonical-only path strategy.
+
+* [ ] **Step C-002**
+
+* [ ] step id: `C-002`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: all manager routes under `apps/ModuSnap-ComfyUI/app/api/manager/**`
+
+* [ ] exact command(s):
+
+```bash
+rg -n "backend-comfyui|resolveBackend|MODUSNAP_BACKEND_DIR" apps/ModuSnap-ComfyUI/app/api/manager -S
+```
+
+* [ ] expected output: every manager route uses centralized resolver and no duplicated path logic.
+
+* [ ] fail states: duplicate resolver logic remains.
+
+* [ ] recovery action: refactor each route to import shared resolver utility.
+
+* [ ] completion proof artifact: reference map `route -> shared resolver`.
+
+* [ ] **Step C-003**
+
+* [ ] step id: `C-003`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: `apps/ModuSnap-ComfyUI/app/api/templates/local/**`, `apps/ModuSnap-ComfyUI/app/api/engine/keys/route.ts`
+
+* [ ] exact command(s):
+
+```bash
+rg -n "backend-comfyui|main.py|requirements.txt" apps/ModuSnap-ComfyUI/app/api/templates/local apps/ModuSnap-ComfyUI/app/api/engine/keys/route.ts -S
+```
+
+* [ ] expected output: template/key routes aligned with shared portability resolver.
+
+* [ ] fail states: hidden hardcoded path assumptions.
+
+* [ ] recovery action: route-level parity update to shared resolver.
+
+* [ ] completion proof artifact: route parity checklist.
+
+* [ ] **Step C-004**
+
+* [ ] step id: `C-004`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: `start-backend.sh`, `scripts/dev-up.sh`
+
+* [ ] exact command(s):
+
+```bash
+sed -n '1,240p' start-backend.sh
+sed -n '1,260p' scripts/dev-up.sh
+```
+
+* [ ] expected output: startup scripts follow env override + discovery order and preserve launch behavior.
+
+* [ ] fail states: script starts wrong backend path or exits without actionable message.
+
+* [ ] recovery action: align scripts to resolver order and standardized error output.
+
+* [ ] completion proof artifact: script run logs for env-set and auto-discovery scenarios.
+
+* [ ] **Step C-005**
+
+* [ ] step id: `C-005`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: `.gitignore`, root docs
+
+* [ ] exact command(s):
+
+```bash
+rg -n "backend-comfyui|ModuSnap-ComfyUI-Backend" .gitignore README.md docs -S
+```
+
+* [ ] expected output: backend externalization and accidental-commit protection clearly documented.
+
+* [ ] fail states: backend folder may still be tracked accidentally.
+
+* [ ] recovery action: add explicit ignore entries and safety checks.
+
+* [ ] completion proof artifact: `git ls-files | rg -n "backend-comfyui|ModuSnap-ComfyUI-Backend"` output snapshot.
+
+* [ ] **Step C-006**
+
+* [ ] step id: `C-006`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: runtime/manager status routes and diagnostics text
+
+* [ ] exact command(s):
+
+```bash
+rg -n "Set MODUSNAP_BACKEND_DIR|supported layouts|actionable" apps/ModuSnap-ComfyUI apps/modusnap-core -S
+```
+
+* [ ] expected output: all backend-missing failures are actionable and non-stacktrace.
+
+* [ ] fail states: raw stack traces returned to client.
+
+* [ ] recovery action: wrap failures with structured error responses and setup hints.
+
+* [ ] completion proof artifact: API response samples for missing-backend scenario.
+
+* [ ] **Step C-007**
+
+* [ ] step id: `C-007`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: test harness scripts and docs
+
+* [ ] exact command(s):
+
+```bash
+npm run lint
+npm run check-types
+```
+
+* [ ] expected output: quality gates pass or produce known tracked failures.
+
+* [ ] fail states: regressions introduced by portability changes.
+
+* [ ] recovery action: patch failing files and rerun until stable.
+
+* [ ] completion proof artifact: command output summary logged in phase doc.
+
+* [ ] **Step C-008**
+
+* [ ] step id: `C-008`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: `docs/implementation/FULL_REPO_CODE_QUALITY_TRIAGE_REPORT_2026-02-25.md`, `docs/implementation/FULL_REPO_CODE_QUALITY_TRIAGE_FINDINGS_2026-02-25.json`
+
+* [ ] exact command(s):
+
+```bash
+rg -n "Portable Backend Integration Delta|external dependency|residual risks" docs/implementation/FULL_REPO_CODE_QUALITY_TRIAGE_REPORT_2026-02-25.md
+```
+
+* [ ] expected output: report includes updated portability scope and residual risk entries.
+
+* [ ] fail states: report and findings JSON drift.
+
+* [ ] recovery action: update both report and JSON together.
+
+* [ ] completion proof artifact: synchronized report/json diff review.
+
+* [ ] **Step C-009 (STOP GATE C)**
+
+* [ ] step id: `C-009`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: `docs/implementation/MULTI_REPO_SYNC_LEDGER.md`
+
+* [ ] exact command(s):
+
+```bash
+echo "Record STOP GATE C: backend portability and manager parity complete"
+```
+
+* [ ] expected output: ledger includes env-set, auto-discovery, and missing-backend validation evidence.
+
+* [ ] fail states: any backend-dependent route still hardcoded or non-actionable.
+
+* [ ] recovery action: rerun C-001 through C-008 for failed area.
+
+* [ ] completion proof artifact: ledger entry `STOP GATE C - PASS`.
+
+***
+
+## Track D - ModuSnap Pentester Hardening and Integration
+
+* [ ] **Step D-001**
+
+* [ ] step id: `D-001`
+
+* [ ] exact repo/path: `ModuSnap-Core` (`apps/ModuSnap-Pentester`)
+
+* [ ] exact file targets: `apps/ModuSnap-Pentester/package.json`, electron main/preload files
+
+* [ ] exact command(s):
+
+```bash
+rg -n "electron|sandbox|contextIsolation|nodeIntegration" apps/ModuSnap-Pentester -S
+```
+
+* [ ] expected output: desktop security settings and versions are visible for audit.
+
+* [ ] fail states: insecure flags reintroduced.
+
+* [ ] recovery action: restore hardened defaults and document any necessary exception.
+
+* [ ] completion proof artifact: pentester hardening checklist update.
+
+* [ ] **Step D-002**
+
+* [ ] step id: `D-002`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: `apps/modusnap-core/lib/pentesterLauncher.ts`, `apps/modusnap-core/app/api/apps/pentester/launch/route.ts`
+
+* [ ] exact command(s):
+
+```bash
+sed -n '1,260p' apps/modusnap-core/lib/pentesterLauncher.ts
+sed -n '1,220p' apps/modusnap-core/app/api/apps/pentester/launch/route.ts
+```
+
+* [ ] expected output: launch behavior supports local desktop mode and disabled cloud mode guard.
+
+* [ ] fail states: cloud deployment can trigger desktop launch attempt.
+
+* [ ] recovery action: enforce `MODUSNAP_DISABLE_PENTESTER_LAUNCH=true` path in serverless mode.
+
+* [ ] completion proof artifact: route response sample in local and cloud-config simulation.
+
+* [ ] **Step D-003**
+
+* [ ] step id: `D-003`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: pentester proxy middleware and API handlers
+
+* [ ] exact command(s):
+
+```bash
+rg -n "/api/modusnap/ollama|proxy|timeout|retry" apps/ModuSnap-Pentester -S
+```
+
+* [ ] expected output: proxy route behavior and timeout strategy documented and tested.
+
+* [ ] fail states: unbounded requests or missing error normalization.
+
+* [ ] recovery action: add request timeout and structured proxy error mapping.
+
+* [ ] completion proof artifact: proxy integration test report.
+
+* [ ] **Step D-004**
+
+* [ ] step id: `D-004`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: `docs/implementation/REPO_MAP.md`, `docs/implementation/CURRENT_STATE.md`, `README.md`
+
+* [ ] exact command(s):
+
+```bash
+rg -n "ModuSnap-Pentester|pentester" README.md docs/implementation -S
+```
+
+* [ ] expected output: pentester ownership and runtime role are consistently documented.
+
+* [ ] fail states: pentester omitted from architecture sections.
+
+* [ ] recovery action: add explicit pentester subsystem sections to all source-of-truth docs.
+
+* [ ] completion proof artifact: doc references list with updated sections.
+
+* [ ] **Step D-005**
+
+* [ ] step id: `D-005`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: pentester package audit outputs and tracking docs
+
+* [ ] exact command(s):
+
+```bash
+npm audit --json --workspace=apps/ModuSnap-Pentester || true
+```
+
+* [ ] expected output: vulnerability report captured and triaged.
+
+* [ ] fail states: unresolved high/critical vulnerabilities without mitigation note.
+
+* [ ] recovery action: patch dependencies or add temporary risk acceptance with deadline.
+
+* [ ] completion proof artifact: audit summary attached to triage delta.
+
+* [ ] **Step D-006**
+
+* [ ] step id: `D-006`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: pentester e2e/smoke scripts (if present) and docs
+
+* [ ] exact command(s):
+
+```bash
+rg -n "test|e2e|smoke|playwright|vitest" apps/ModuSnap-Pentester package.json -S
+```
+
+* [ ] expected output: explicit test plan for pentester critical flows.
+
+* [ ] fail states: no executable validation path for launch/proxy/scan/export.
+
+* [ ] recovery action: add minimal smoke suite and run in CI.
+
+* [ ] completion proof artifact: pentester smoke report.
+
+* [ ] **Step D-007**
+
+* [ ] step id: `D-007`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: runtime status aggregation docs/routes
+
+* [ ] exact command(s):
+
+```bash
+rg -n "pentesterInstalled|pentester" apps/modusnap-core/app/api/runtime/status/route.ts docs -S
+```
+
+* [ ] expected output: runtime status clearly reports pentester availability.
+
+* [ ] fail states: false positive installed status or missing status field.
+
+* [ ] recovery action: tighten detection and include clear diagnostics.
+
+* [ ] completion proof artifact: runtime status response sample showing pentester block.
+
+* [ ] **Step D-008 (STOP GATE D)**
+
+* [ ] step id: `D-008`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: `docs/implementation/MULTI_REPO_SYNC_LEDGER.md`
+
+* [ ] exact command(s):
+
+```bash
+echo "Record STOP GATE D: pentester hardening/integration validated"
+```
+
+* [ ] expected output: ledger includes pentester security, launch, proxy, and docs parity evidence.
+
+* [ ] fail states: unresolved high-risk pentester issue.
+
+* [ ] recovery action: block progression to Track E until issue is mitigated or accepted with deadline.
+
+* [ ] completion proof artifact: ledger entry `STOP GATE D - PASS`.
+
+***
+
+## Track E - License and Commercial Enforcement Gates
+
+* [ ] **Step E-001**
+
+* [ ] step id: `E-001`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: `apps/ModuSnap-ComfyUI` catalog/manager API models
+
+* [ ] exact command(s):
+
+```bash
+rg -n "license|commercial|attribution|policy|node pack" apps/ModuSnap-ComfyUI -S
+```
+
+* [ ] expected output: current catalog schema points needing license policy fields identified.
+
+* [ ] fail states: no catalog field support for license enforcement.
+
+* [ ] recovery action: add schema layer and migration mapping.
+
+* [ ] completion proof artifact: schema diff plan.
+
+* [ ] **Step E-002**
+
+* [ ] step id: `E-002`
+
+* [ ] exact repo/path: `ModuSnap-Core` + `../ModuSnap-ComfyUI-Manager`
+
+* [ ] exact file targets: policy schema files
+
+* [ ] exact command(s):
+
+```bash
+echo "Add NodeLicensePolicy and TierEnforcementRule schema support"
+```
+
+* [ ] expected output: policy schema exists in manager planner and API contracts.
+
+* [ ] fail states: planner cannot evaluate tier/license combinations.
+
+* [ ] recovery action: implement policy resolver with default deny for unknown license.
+
+* [ ] completion proof artifact: policy schema files committed with tests.
+
+* [ ] **Step E-003**
+
+* [ ] step id: `E-003`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: manager plan/apply routes
+
+* [ ] exact command(s):
+
+```bash
+rg -n "env/plan|env/apply|transaction|install" apps/ModuSnap-ComfyUI/app/api/manager -S
+```
+
+* [ ] expected output: `plan` returns policy violations before apply; `apply` blocks violating operations.
+
+* [ ] fail states: paid tier can still install non-commercial node.
+
+* [ ] recovery action: add hard block and violation codes in apply path.
+
+* [ ] completion proof artifact: API test case `paid_noncommercial_block`.
+
+* [ ] **Step E-004**
+
+* [ ] step id: `E-004`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: manager UI install flows and disclosure components
+
+* [ ] exact command(s):
+
+```bash
+rg -n "install|warning|blocked|license|commercial" apps/ModuSnap-ComfyUI -S
+```
+
+* [ ] expected output: UI displays clear policy reason, source URL, and remediation guidance.
+
+* [ ] fail states: silent block without explanation.
+
+* [ ] recovery action: add user-facing policy detail panel.
+
+* [ ] completion proof artifact: screenshot set for free/paid policy outcomes.
+
+* [ ] **Step E-005**
+
+* [ ] step id: `E-005`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: governance/legal docs (`LICENSE`, `NOTICE`, `CONTRIBUTING.md`, `CHANGELOG.md`, `docs/legal/OSS_COMPLIANCE.md`)
+
+* [ ] exact command(s):
+
+```bash
+ls -la LICENSE NOTICE CONTRIBUTING.md CHANGELOG.md docs/legal/OSS_COMPLIANCE.md
+```
+
+* [ ] expected output: required governance files exist and are populated.
+
+* [ ] fail states: missing files or empty placeholder content.
+
+* [ ] recovery action: author baseline docs and include release checklist with attribution process.
+
+* [ ] completion proof artifact: governance file index in release notes.
+
+* [ ] **Step E-006**
+
+* [ ] step id: `E-006`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: docs and policy references
+
+* [ ] exact command(s):
+
+```bash
+rg -n "non-commercial|commercial|license|attribution|not legal advice" README.md docs -S
+```
+
+* [ ] expected output: policy language is consistent across public/internal docs.
+
+* [ ] fail states: conflicting policy statements.
+
+* [ ] recovery action: centralize policy language in one source and cross-link everywhere.
+
+* [ ] completion proof artifact: policy consistency diff sign-off.
+
+* [ ] **Step E-007**
+
+* [ ] step id: `E-007`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: automated policy tests (unit/integration)
+
+* [ ] exact command(s):
+
+```bash
+echo "Add tests: free_allows_noncommercial_with_notice, paid_blocks_noncommercial, unknown_license_blocked"
+```
+
+* [ ] expected output: policy behavior enforced by automated tests.
+
+* [ ] fail states: tests flaky or missing denial branch validation.
+
+* [ ] recovery action: isolate policy engine and deterministic fixture data.
+
+* [ ] completion proof artifact: test report with policy scenario matrix.
+
+* [ ] **Step E-008**
+
+* [ ] step id: `E-008`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: triage report delta and findings JSON
+
+* [ ] exact command(s):
+
+```bash
+rg -n "F-010|governance|license|commercial" docs/implementation/FULL_REPO_CODE_QUALITY_TRIAGE_REPORT_2026-02-25.md docs/implementation/FULL_REPO_CODE_QUALITY_TRIAGE_FINDINGS_2026-02-25.json -S
+```
+
+* [ ] expected output: triage reflects resolved/open license/governance items accurately.
+
+* [ ] fail states: report says resolved while implementation missing.
+
+* [ ] recovery action: update status fields and evidence references.
+
+* [ ] completion proof artifact: report/json parity check entry.
+
+* [ ] **Step E-009 (STOP GATE E)**
+
+* [ ] step id: `E-009`
+
+* [ ] exact repo/path: `ModuSnap-Core` + `../ModuSnap-ComfyUI-Manager`
+
+* [ ] exact file targets: `docs/implementation/MULTI_REPO_SYNC_LEDGER.md`
+
+* [ ] exact command(s):
+
+```bash
+echo "Record STOP GATE E: license/commercial enforcement gates validated"
+```
+
+* [ ] expected output: ledger records passing policy tests and documentation evidence.
+
+* [ ] fail states: paid-tier block not enforced in apply path.
+
+* [ ] recovery action: return to E-003/E-007 and rerun gate tests.
+
+* [ ] completion proof artifact: ledger entry `STOP GATE E - PASS`.
+
+***
+
+## Track F - CI, Docs, Deployment Closure
+
+* [ ] **Step F-001**
+
+* [ ] step id: `F-001`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: docs index/authority files
+
+* [ ] exact command(s):
+
+```bash
+rg -n "Current Status|Phase|Last updated|Date:" README.md docs -S
+```
+
+* [ ] expected output: stale version/date drift points identified.
+
+* [ ] fail states: source-of-truth docs conflict on phase status.
+
+* [ ] recovery action: normalize dates and phase references in authoritative docs.
+
+* [ ] completion proof artifact: docs drift closure checklist.
+
+* [ ] **Step F-002**
+
+* [ ] step id: `F-002`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: docs/archive files
+
+* [ ] exact command(s):
+
+```bash
+rg -n "Historical|non-authoritative|archive" docs/archive -S
+```
+
+* [ ] expected output: archive files include historical/non-authoritative banner.
+
+* [ ] fail states: archive claims interpreted as active policy.
+
+* [ ] recovery action: add standardized archive banner and links to active docs.
+
+* [ ] completion proof artifact: archive banner verification report.
+
+* [ ] **Step F-003**
+
+* [ ] step id: `F-003`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: docs lint/check scripts in `scripts/` and CI workflow files
+
+* [ ] exact command(s):
+
+```bash
+echo "Add docs checks: broken links, placeholder scan, stale metadata scan"
+```
+
+* [ ] expected output: docs quality gates executable in local and CI.
+
+* [ ] fail states: unchecked docs drift reappears.
+
+* [ ] recovery action: enforce CI required status for docs checks.
+
+* [ ] completion proof artifact: CI workflow run URL or log snapshot.
+
+* [ ] **Step F-004**
+
+* [ ] step id: `F-004`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: workspace configs and package scripts
+
+* [ ] exact command(s):
+
+```bash
+npm run lint
+npm run check-types
+```
+
+* [ ] expected output: root quality gates pass.
+
+* [ ] fail states: unresolved lint/type regressions.
+
+* [ ] recovery action: patch failing files and rerun until green.
+
+* [ ] completion proof artifact: gate pass summary in phase doc.
+
+* [ ] **Step F-005**
+
+* [ ] step id: `F-005`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: workspace build scripts
+
+* [ ] exact command(s):
+
+```bash
+npm run build --workspace=apps/modusnap-core || true
+npm run build --workspace=apps/ModuSnap-ComfyUI || true
+```
+
+* [ ] expected output: build status captured; failures triaged with actionable causes.
+
+* [ ] fail states: unresolved build blockers.
+
+* [ ] recovery action: patch and rerun builds; document known external blockers if any.
+
+* [ ] completion proof artifact: build logs attached to release checkpoint.
+
+* [ ] **Step F-006**
+
+* [ ] step id: `F-006`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: runtime endpoint checks
+
+* [ ] exact command(s):
+
+```bash
+curl -sS http://localhost:3000/api/runtime/status | head
+curl -sS http://localhost:3001/api/manager/status | head || true
+```
+
+* [ ] expected output: runtime and manager status endpoints return structured responses.
+
+* [ ] fail states: endpoint unreachable or error contract broken.
+
+* [ ] recovery action: restart stack and inspect route/server logs.
+
+* [ ] completion proof artifact: endpoint response captures.
+
+* [ ] **Step F-007**
+
+* [ ] step id: `F-007`
+
+* [ ] exact repo/path: deployment docs and env files
+
+* [ ] exact file targets: `docs/implementation/VERCEL_DEPLOYMENT_LINKED_APPS_2026-02-25.md`
+
+* [ ] exact command(s):
+
+```bash
+rg -n "MODUSNAP_MODULE_URL|MODUSNAP_BACKEND_URL|NEXT_PUBLIC_CORE_APP_URL|MODUSNAP_DISABLE_PENTESTER_LAUNCH" docs/implementation/VERCEL_DEPLOYMENT_LINKED_APPS_2026-02-25.md
+```
+
+* [ ] expected output: deployment env contract documented for both linked apps.
+
+* [ ] fail states: missing required env entries for linked deployment.
+
+* [ ] recovery action: update deployment doc and project settings checklist.
+
+* [ ] completion proof artifact: env checklist sign-off sheet.
+
+* [ ] **Step F-008**
+
+* [ ] step id: `F-008`
+
+* [ ] exact repo/path: Vercel-linked projects
+
+* [ ] exact file targets: project build settings and install method
+
+* [ ] exact command(s):
+
+```bash
+echo "Validate Vercel npm auth token and rerun production deploy commands"
+```
+
+* [ ] expected output: production builds complete without auth/install failure.
+
+* [ ] fail states: `npm notice Access token expired or revoked` or install E404 workspace package errors.
+
+* [ ] recovery action: refresh Vercel token, verify workspace install strategy, redeploy.
+
+* [ ] completion proof artifact: successful deployment logs/URLs.
+
+* [ ] **Step F-009**
+
+* [ ] step id: `F-009`
+
+* [ ] exact repo/path: `ModuSnap-Core`
+
+* [ ] exact file targets: release notes and implementation docs
+
+* [ ] exact command(s):
+
+```bash
+rg -n "MASTER_FULL_IMPLEMENTATION_PLAN|MASTER_EXECUTION_RUNBOOK_DEEP_STEPS|STOP GATE" docs/implementation -S
+```
+
+* [ ] expected output: master plan and runbook linked in implementation index/docs.
+
+* [ ] fail states: no discoverable entry points for execution docs.
+
+* [ ] recovery action: add index links in README and implementation index.
+
+* [ ] completion proof artifact: docs index screenshot or link check output.
+
+* [ ] **Step F-010 (FINAL STOP GATE)**
+
+* [ ] step id: `F-010`
+
+* [ ] exact repo/path: `ModuSnap-Core` + all sibling repos
+
+* [ ] exact file targets: `docs/implementation/MULTI_REPO_SYNC_LEDGER.md`
+
+* [ ] exact command(s):
+
+```bash
+echo "Record FINAL STOP GATE: A-F complete, blockers resolved or accepted"
+```
+
+* [ ] expected output: final ledger state includes all gate passes, remaining risks, and release recommendation.
+
+* [ ] fail states: any gate unresolved or critical blocker unowned.
+
+* [ ] recovery action: reopen failed track at first failing step and rerun gate.
+
+* [ ] completion proof artifact: ledger entry `FINAL STOP GATE - PASS` with reviewer and date.

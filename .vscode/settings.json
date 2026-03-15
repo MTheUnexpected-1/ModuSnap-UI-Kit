@@ -1,0 +1,22 @@
+{
+  // Ignore unknown at-rules like @tailwind/@apply in the built-in CSS linter
+  "css.lint.unknownAtRules": "ignore",
+  "scss.lint.unknownAtRules": "ignore",
+  "less.lint.unknownAtRules": "ignore",
+
+  // Optional: enable Tailwind CSS IntelliSense if installed
+  "tailwindCSS.emmetCompletions": true,
+  "tailwindCSS.includeLanguages": {
+    "typescript": "javascript",
+    "typescriptreact": "javascript"
+  },
+
+  // Misc tools
+  "chatgpt.openOnStartup": true,
+  "chat.tools.terminal.autoApprove": {
+    "/^cd \"/Users/mtheunexpected/Library/Mobile Documents/com~apple~CloudDocs/ComfyUi Project/ModuSnap-Latest/ModuSnap-Core/apps/ModuSnap-Builder\" && pkill -f \"node server\\.js\" 2>/dev/null; pkill -f \"vite\\.\\*3004\" 2>/dev/null; echo \"killed\"$/": {
+      "approve": true,
+      "matchCommandLine": true
+    }
+  }
+}

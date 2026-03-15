@@ -1,0 +1,33 @@
+[submodule "apps/ModuSnap-LLM"]
+	path = apps/ModuSnap-LLM
+	url = https://github.com/MTheUnexpected-1/ModuSnap-LLM
+[submodule "apps/ModuSnap-GitHub"]
+	path = apps/ModuSnap-GitHub
+	url = https://github.com/MTheUnexpected-1/ModuSnap-GitHub.git
+[submodule "apps/ModuSnap-Website"]
+	path = apps/ModuSnap-Website
+	url = https://github.com/MTheUnexpected-1/ModuSnap-Website.git
+[submodule "apps/ModuSnap-Pentester"]
+	path = apps/ModuSnap-Pentester
+	url = https://github.com/MTheUnexpected-1/ModuSnap-Pentester.git
+[submodule "apps/ModuSnap-Installer"]
+	path = apps/ModuSnap-Installer
+	url = https://github.com/MTheUnexpected-1/ModuSnap-Installer.git
+[submodule "apps/ModuSnap-ComfyUI-Frontend"]
+	path = apps/ModuSnap-ComfyUI-Frontend
+	url = https://github.com/MTheUnexpected-1/ModuSnap-ComfyUI-Frontend.git
+[submodule "apps/ModuSnap-ComfyUI-Manager"]
+	path = apps/ModuSnap-ComfyUI-Manager
+	url = https://github.com/MTheUnexpected-1/ModuSnap-ComfyUI-Manager.git
+[submodule "apps/ModuSnap-Engine-Detector"]
+	path = apps/ModuSnap-Engine-Detector
+	url = https://github.com/MTheUnexpected-1/ModuSnap-Engine-Detector.git
+[submodule "apps/ModuSnap-Compatibility-Node"]
+	path = apps/ModuSnap-Compatibility-Node
+	url = https://github.com/MTheUnexpected-1/ModuSnap-Compatibility-Node.git
+[submodule "apps/ComfyUI-Modusnap-Custom-Manager"]
+	path = apps/ComfyUI-Modusnap-Custom-Manager
+	url = https://github.com/MTheUnexpected-1/ComfyUI-Modusnap-Custom-Manager.git
+[submodule "apps/ComfyUI-Modusnap-Compatibility-Node"]
+	path = apps/ComfyUI-Modusnap-Compatibility-Node
+	url = https://github.com/MTheUnexpected-1/ComfyUI-Modusnap-Compatibility-Node.git

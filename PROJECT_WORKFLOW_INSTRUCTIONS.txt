@@ -1,0 +1,55 @@
+Modusnap Project Workflow Instructions (User-Defined)
+Date captured: 2026-02-22
+
+1) Use a professional, high-end coding workflow.
+2) Never change the design direction/style that exists right now.
+   - Adapt and extend from the current implementation.
+3) Every new prompt must be treated as a new phase task.
+   - Update docs/implementation/PHASED_TASKS.md
+   - Add/update per-phase file in docs/implementation/phases/
+4) Update README.md every prompt so project status stays current and polished.
+5) Check all related GitHub repos/context as needed for alignment.
+6) Keep a project-local text file with these operating instructions.
+7) Push all changes to GitHub at the end of each prompt.
+8) Record walkthrough and screenshots for each phase to validate behavior.
+   - Capture evidence that the phase works as expected.
+   - Update screenshot references and walkthrough notes per phase.
+   - Screenshots storage path: `docs/public/screenshots/`
+   - Prefer module-based test folders for new captures:
+     - `docs/public/screenshots/modules/comfyui/<feature-or-phase>/`
+     - `docs/public/screenshots/modules/core/<feature-or-phase>/`
+     - `docs/public/screenshots/modules/backend/<feature-or-phase>/`
+   - Public walkthrough path: `docs/public/WALKTHROUGH.md`
+   - Per-phase record path: `docs/implementation/phases/PHASE_<N>_*.md`
+9) Follow the Modusnap vision and architecture guidance when implementing.
+   - Reference: docs/architecture/Modusnap_Vision_and_Architecture.md
+10) Use repo ownership map before any change so work lands in the right repository.
+   - Reference: docs/implementation/REPO_MAP.md
+11) For manager QA, test one feature at a time with explicit interaction evidence.
+   - When testing `Modusnap ComfyUI Manager`, run button-by-button checks (no speed-run).
+   - Avoid bulk downloads during QA; only test a small number of installs when install flow must be validated.
+   - Record a list of non-working items, then fix and re-test before closing the phase.
+
+Assistant operational interpretation:
+- When instructions conflict, preserve existing UI/UX design language and avoid redesign.
+- Prefer minimal-risk, production-grade changes with verification.
+- Keep implementation decisions aligned with the Modusnap platform vision and long-term architecture.
+- Confirm repo ownership boundaries before implementation and document cross-repo impact when relevant.
+- If push is blocked by network/auth/sandbox constraints, report exactly what blocked it and what is ready to push.
+
+Phase 51 addendum (2026-02-23):
+- Master plan execution started with Core OS runtime control-plane implementation.
+- Validate new core routes on every prompt: `/api/runtime/status`, `/api/runtime/restart`, `/api/runtime/logs`, `/api/studio/health`, `/api/settings`.
+- Record screenshot evidence for core runtime dashboard and each routed core page.
+
+Phase 52 addendum (2026-02-24):
+- Multi-repo sync is mandatory for each implementation step.
+  - Repos in scope: root, backend-comfyui, local-bridge, tmp manager repo(s).
+  - Track pre/post sync state in `docs/implementation/MULTI_REPO_SYNC_LEDGER.md`.
+- Do-not-break contract must be checked each step:
+  - `docs/implementation/DO_NOT_BREAK_CONTRACT.md`
+- Claims-to-code audit must be updated when docs or scope claims change:
+  - `docs/implementation/CLAIM_AUDIT_DRAFT.md`
+- Build/type reliability checks are mandatory before phase closure:
+  - `npm run check-types --workspace=apps/ModuSnap-ComfyUI`
+  - `npm run build:high-mem --workspace=apps/ModuSnap-ComfyUI`

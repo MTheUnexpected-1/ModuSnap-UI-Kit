@@ -1,0 +1,16 @@
+node_modules
+.next
+.turbo
+packages/local-db/.data
+apps/ModuSnap-Core/public/uploads
+apps/ModuSnap-ComfyUI/public/uploads
+.env
+local-bridge
+cloud-docker
+.vercel
+.env*.local
+/ModuSnap-ComfyUI-Backend
+/backend-comfyui
+/ComfyUI Backend
+/tmp/ModuSnap-ComfyUI-Manager
+/tmp/ModuSnap-Compatibility-Node

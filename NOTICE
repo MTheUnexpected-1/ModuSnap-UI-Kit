@@ -1,0 +1,14 @@
+ModuSnap
+Copyright (c) 2026 ModuSnap
+
+This product includes software developed by the open-source community.
+We acknowledge and are grateful to these developers for their contributions.
+
+Key Open Source Components:
+- **Next.js** (MIT License) - Copyright (c) Vercel, Inc.
+- **Tailwind CSS** (MIT License) - Copyright (c) Tailwind Labs.
+- **Lucide Icons** (ISC License) - Copyright (c) Lucide Contributors.
+- **Electron** (MIT License) - Copyright (c) OpenJS Foundation.
+- **ComfyUI** (GPLv3) - Copyright (c) comfyanonymous. Used under standard OS guidelines; backend operates as a separate process.
+
+For a full list of dependencies and their respective licenses, please see the package.json files within the workspace apps or the docs/legal/OSS_COMPLIANCE.md file.
